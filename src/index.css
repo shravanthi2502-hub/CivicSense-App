@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-paper: #EAEDE7;
+    --color-navy: #1F2A44;
+    --color-ochre: #C98A2B;
+    --color-red: #B23A2E;
+    --color-green: #4C7A6A;
+  }
+
+  body {
+    font-family: 'Public Sans', system-ui, sans-serif;
+    background-color: #EAEDE7;
+    color: #1F2A44;
+    line-height: 1.5;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  #root {
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Fraunces', Georgia, serif;
+    line-height: 1.2;
+  }
+}
+
+@layer components {
+  .ledger-input {
+    @apply w-full bg-transparent border-0 border-b border-[#1F2A44]/30 px-0 py-2 text-[#1F2A44] focus:border-[#C98A2B] focus:outline-none transition-colors duration-200;
+    font-family: 'Public Sans', sans-serif;
+  }
+
+  .ledger-input::placeholder {
+    @apply text-[#1F2A44]/40;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-[#C98A2B] text-white px-6 py-3 font-medium border-0 hover:bg-[#B5771F] active:bg-[#A66A18] transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+    font-family: 'Public Sans', sans-serif;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 bg-transparent text-[#1F2A44] px-5 py-3 font-medium border border-[#1F2A44]/25 hover:border-[#1F2A44]/50 hover:bg-[#1F2A44]/5 transition-all duration-200;
+    font-family: 'Public Sans', sans-serif;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 bg-transparent text-[#1F2A44]/70 px-4 py-2 font-medium border-0 hover:text-[#1F2A44] hover:bg-[#1F2A44]/5 transition-all duration-200;
+    font-family: 'Public Sans', sans-serif;
+  }
+
+  .status-stamp {
+    @apply inline-flex items-center px-2.5 py-1 text-xs font-semibold border tracking-wide;
+    font-family: 'Public Sans', sans-serif;
+  }
+
+  .status-Sent {
+    @apply border-[#1F2A44]/40 text-[#1F2A44]/70 bg-transparent;
+  }
+
+  .status-Awaiting {
+    @apply border-[#C98A2B] text-[#C98A2B] bg-[#C98A2B]/5;
+  }
+
+  .status-Overdue {
+    @apply border-[#B23A2E] text-[#B23A2E] bg-[#B23A2E]/5;
+  }
+
+  .status-Escalated {
+    @apply border-[#B23A2E] text-white bg-[#B23A2E];
+  }
+
+  .status-Resolved {
+    @apply border-[#4C7A6A] text-[#4C7A6A] bg-[#4C7A6A]/5;
+  }
+
+  .ledger-divider {
+    @apply border-t border-[#1F2A44]/15;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 1.4s ease-in-out infinite;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(15%) sepia(20%) saturate(2000%) hue-rotate(190deg);
+  cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .btn-primary, .btn-secondary {
+    min-height: 44px;
+  }
+
+  select, input, textarea {
+    font-size: 16px;
+  }
+}
+
+@supports (padding: env(safe-area-inset-top)) {
+  header {
+    padding-top: env(safe-area-inset-top);
+  }
+  footer {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
