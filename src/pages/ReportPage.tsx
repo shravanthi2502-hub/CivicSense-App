@@ -78,29 +78,25 @@ export function ReportPage({ onSaved }: ReportPageProps) {
     setPhase("classifying");
 
     try {
-      const apiUrl = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/classify-complaint`;
-      const response = await fetch(apiUrl, {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          photo,
-          note,
-          reportType,
-          area,
-          streetLandmark,
-          dateObserved,
-        }),
-      });
+      const { data, error: invokeError } = await supabase.functions.invoke(
+        "classify-complaint",
+        {
+          body: {
+            photo,
+            note,
+            reportType,
+            area,
+            streetLandmark,
+            dateObserved,
+          },
+        }
+      );
 
-      if (!response.ok) {
-        throw new Error(`Classification failed (${response.status})`);
+      if (invokeError) {
+        throw new Error(invokeError.message);
       }
 
-      const data = await response.json();
-      if (data.error) {
+      if (data?.error) {
         throw new Error(data.error);
       }
 
